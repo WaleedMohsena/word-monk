@@ -1,8 +1,8 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>وليد عبد الفتاح محسنه | راهب الكلمات</title><meta property="og:title" content="وليد عبد الفتاح محسنه | راهب الكلمات"><meta property="og:image" content="https://USERNAME.github.io/word-monk/ink.jpg">
+<title>وليد عبد الفتاح محسنه | راهب الكلمات</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#120c08"><meta property="og:title" content="وليد عبد الفتاح محسنه | راهب الكلمات"><meta property="og:image" content="https://waleedmohsena.github.io/word-monk/ink.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
 <div class="wrap">
-<header><b data-t="brand"></b><nav><a href="#books" data-t="books"></a> &nbsp; <a href="#articles" data-t="articles"></a> &nbsp; <a href="#contact" data-t="contact"></a></nav><span><button class="ghost" id="calm" title="وضع هادئ / Quiet" aria-pressed="false">☾</button> <button class="ghost" id="music" aria-pressed="false">♪</button> <button id="lang"></button></span></header>
+<header><b data-t="brand"></b><nav><a href="#books" data-t="books"></a> &nbsp; <a href="#articles" data-t="articles"></a> &nbsp; <a href="#contact" data-t="contact"></a></nav><span><button id="install">📲</button> <button class="ghost" id="calm" title="وضع هادئ / Quiet" aria-pressed="false">☾</button> <button class="ghost" id="music" aria-pressed="false">♪</button> <button id="lang"></button></span></header>
 <section class="two"><div><h1 data-t="h1"></h1><p data-t="lead"></p><div class="acts"><a class="btn" href="#books" data-t="explore"></a><button class="ghost" id="meet" data-t="meet"></button></div></div><img class="lantern" src="monk.jpg" alt="راهب الكلمات"></section>
 <section id="s-news" hidden><h2 data-t="news"></h2><div class="grid" id="news"></div></section>
 <section id="books"><h2 data-t="books"></h2><div id="book"></div></section>
@@ -104,4 +104,11 @@ let fx;addEventListener('click',e=>{if(!e.target.closest('a,button')||document.b
   cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=p.burst?Math.max(p.life,0):.45;cx.fillStyle=Math.random()<.08?'#fff6cf':'#f3b84b';cx.shadowColor='#f0a83c';cx.shadowBlur=8;
   if(p.cr){const k=p.s;cx.fillStyle=p.cr;cx.shadowColor=p.cr;cx.shadowBlur=14;cx.beginPath();cx.moveTo(0,-k);cx.lineTo(k*.55,0);cx.lineTo(0,k);cx.lineTo(-k*.55,0);cx.fill()}else if(p.spark)cx.fillRect(-3,-3,6,6*Math.abs(Math.cos(p.r*2)));else{cx.font=p.s+'px Amiri,serif';cx.fillText(p.c,0,0)}cx.restore()}
  requestAnimationFrame(draw)})();
+</script><script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+let ask_i=null;const ib=document.getElementById('install');ib.title='تثبيت التطبيق / Install app';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask_i=e});
+if(matchMedia('(display-mode: standalone)').matches)ib.hidden=true;
+addEventListener('appinstalled',()=>ib.hidden=true);
+ib.onclick=()=>{if(ask_i){ask_i.prompt();ask_i=null}else alert('للتثبيت: افتح قائمة المتصفح ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».\nفي الآيفون: من Safari اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».')};
 </script></body></html>
