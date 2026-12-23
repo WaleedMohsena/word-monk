@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>لوحة الكاتب</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<h2>لوحة تحكم الكاتب</h2><p id="status"></p>
+<form id="login" hidden><input id="email" type="email" placeholder="البريد" required><input id="pass" type="password" placeholder="كلمة المرور" required><button>دخول</button></form>
+<main id="panel" hidden><form id="f"><select name="type"><option value="book">كتاب</option><option value="article">مقال</option><option value="news">خبر أو حفل توقيع (العنوان والتفاصيل)</option><option value="review">رأي قارئ (العنوان: اسم القارئ)</option><option value="quote">اقتباس (العنوان: اسم الرواية)</option></select>
+<input name="title_ar" placeholder="العنوان بالعربية" required><input name="title_en" placeholder="Title in English">
+<input name="price" placeholder="سعر الكتاب، مثال: 150 جنيه"><textarea name="body_ar" rows="7" placeholder="النبذة أو نص المقال" required></textarea><textarea name="body_en" rows="7" placeholder="English text" dir="ltr"></textarea>
+<textarea name="page1" rows="10" placeholder="صفحة 1 من الرواية (اختياري)"></textarea><textarea name="page2" rows="10" placeholder="صفحة 2 من الرواية (اختياري)"></textarea><textarea name="page3" rows="10" placeholder="صفحة 3 من الرواية (اختياري)"></textarea><label>صورة الغلاف <input id="img" type="file" accept="image/*"></label><button>نشر</button> <button type="button" id="new">جديد</button></form><div id="list"></div></main></div>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.5/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.5/firebase-auth-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.5/firebase-firestore-compat.js"></script><script src="app.js"></script>
+<script>
+const $=id=>document.getElementById(id),F=$('f');let cur=null;
+const msg=x=>$('status').textContent=x;
+const reset=()=>{cur=null;F.reset()};$('new').onclick=reset;
+async function list(){const d=await load();$('list').textContent='';for(const p of d){const a=document.createElement('article');a.textContent=p.title_ar+' ';
+ for(const[n,fn]of[['تعديل',()=>{cur=p;for(const k of['type','title_ar','title_en','price','body_ar','body_en','page1','page2','page3'])F.elements[k].value=p[k]||'';scrollTo(0,0)}],['حذف',async()=>{if(confirm('حذف نهائي؟'))try{await remove(p.id);reset();await list()}catch(e){msg('تعذر الحذف: '+e.message)}}]]){const b=document.createElement('button');b.textContent=n;b.onclick=fn;a.append(b,' ')}$('list').append(a,document.createElement('br'))}}
+async function shrink(file){const i=await createImageBitmap(file),c=document.createElement('canvas'),s=Math.min(1,600/i.width);c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
+F.onsubmit=async e=>{e.preventDefault();try{const p=Object.fromEntries(new FormData(F));p.id=cur?.id||crypto.randomUUID();p.created_at=cur?.created_at||new Date().toISOString();const file=$('img').files[0];p.image=file?await shrink(file):cur?.image||null;await save(p);reset();await list();msg('تم النشر')}catch(e){msg('تعذر النشر: '+e.message)}};
+function open(){$('login').hidden=true;$('panel').hidden=false;list().catch(e=>msg(e.message))}
+if(!fb){msg('وضع تجريبي: ما تنشره يظهر على هذا المتصفح فقط.');open()}else{fb.auth().onAuthStateChanged(u=>{if(u)open();else $('login').hidden=false});
+$('login').onsubmit=async e=>{e.preventDefault();try{await fb.auth().signInWithEmailAndPassword($('email').value,$('pass').value)}catch(x){msg('بيانات الدخول غير صحيحة')}}}
+</script></body></html>
