@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ألعاب الراهب</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
 <style>#stage{max-width:420px;margin:24px auto;text-align:center}#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}#menu button{background:var(--card);color:var(--text);padding:20px;font-size:21px}#menu b{display:block;font-size:44px}
-canvas{width:100%;background:linear-gradient(#0b0d1a,#2a1c10);border-radius:12px;touch-action:none}.tiles{display:grid;gap:5px;direction:ltr}.tiles button{aspect-ratio:1;padding:0;font-size:34px;background-color:var(--card);color:var(--text)}.sel{outline:4px solid #fff}#stage .w{margin:4px}#stage .o{display:block;width:100%;margin:8px 0}</style></head><body><div class="wrap">
+canvas{width:100%;background:linear-gradient(#0b0d1a,#2a1c10);border-radius:12px;touch-action:none}.tiles{display:grid;gap:5px;direction:ltr}.tiles button{aspect-ratio:1;padding:0;font-size:34px;background-color:var(--card);color:var(--text)}.sel{outline:4px solid #fff}#stage .w{margin:4px}#stage .o{display:block;width:100%;margin:8px 0}#exit{display:none;position:sticky;top:0;z-index:30;padding:10px;background:#120c08;text-align:start}body.playing #exit{display:block}body.playing #menu,body.playing header,body.playing .wrap>div:not(#stage){display:none}</style></head><body><div class="wrap">
 <header><b id="title"></b><span><a class="btn" href="./" id="home"></a> <button class="ghost" id="lang"></button></span></header>
 <div id="menu"></div><div id="stage"></div></div>
 <script>
@@ -36,4 +36,7 @@ function render(){document.documentElement.lang=L;document.documentElement.dir=t
  for(const g of G){const b=el('button','',$('menu'));el('b',g[1],b);b.append(t(g[2],g[3]));b.onclick=()=>open(g[0])}}
 $('lang').onclick=()=>{L=t('en','ar');render()};
 </script><script src="more.js"></script><script src="arcade.js"></script><script>render();
+</script><script>
+{const bar=document.createElement('div');bar.id='exit';document.body.prepend(bar);const o=window.open;window.open=g=>{o(g);document.body.classList.add('playing')};
+const b=document.createElement('button');b.textContent='✕ خروج';b.onclick=()=>{document.body.classList.remove('playing');render()};bar.append(b)}
 </script></body></html>

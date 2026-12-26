@@ -7,7 +7,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "134216732511",
   appId: "1:134216732511:web:48df3baf3ab42ac6f430ea"
 };
-const fb=FIREBASE_CONFIG?(firebase.initializeApp(FIREBASE_CONFIG),firebase):null;
+const fb=FIREBASE_CONFIG&&typeof firebase!='undefined'?(firebase.initializeApp(FIREBASE_CONFIG),firebase):null;
 const col=()=>fb.firestore().collection('posts');
 const SEED=[
 {id:'b1',type:'book',title_ar:'بقايا حبر: رسائل الموتى',title_en:'Ink Residue: Letters of the Dead',image:'ink.jpg',body_ar:'رواية. في ثمانينيات القرن الماضي ابتلع صندوق بريد قديم رسائل لم تصل أبداً، وبعد أربعين عاماً من الصمت تتحرر حكاياتها.',body_en:'A novel. In the 1980s an old postbox swallowed letters that never arrived. After forty years of silence, their stories break free.'},

@@ -5,9 +5,10 @@
 <header><b data-t="brand"></b><nav><a href="#books" data-t="books"></a> &nbsp; <a href="#articles" data-t="articles"></a> &nbsp; <a href="games.html" data-t="games"></a> &nbsp; <a href="#contact" data-t="contact"></a></nav><span><button id="install">📲</button> <button class="ghost" id="calm" title="وضع هادئ / Quiet" aria-pressed="false">☾</button> <button class="ghost" id="music" aria-pressed="false">♪</button> <button id="lang"></button></span></header>
 <section class="two"><div><h1 data-t="h1"></h1><p data-t="lead"></p><div class="acts"><a class="btn" href="#books" data-t="explore"></a><button class="ghost" id="meet" data-t="meet"></button></div></div><img class="lantern" src="monk.jpg" alt="راهب الكلمات"></section>
 <section id="s-news" hidden><h2 data-t="news"></h2><div class="grid" id="news"></div></section>
-<section class="post"><a class="btn" href="games.html">🎮 ألعاب المراحل</a> <a class="btn" href="stories.html">🌙 قصص وفيديو</a> <a class="btn" href="adhkar.html">📿 الأذكار</a></section>
 <section id="books"><h2 data-t="books"></h2><div id="book"></div></section>
 <section><div class="letter two"><span class="seal" aria-hidden="true">ر</span><img class="stamp" src="author.jpg" alt="وليد عبد الفتاح محسنه"><div><h2 data-t="author"></h2><p data-t="about"></p></div></div></section>
+<section id="kids"><h2 data-t="kidsT">قصص أطفال مصورة</h2><div class="kids"><article><a href="shepherd.html"><img src="shepherd-0.webp" alt="الراعي والذئب" loading="lazy"></a><h3>الراعي والذئب</h3><a class="btn" href="shepherd.html">اقرأ القصة</a></article><article><a href="rabbit.html"><img src="rabbit-0.webp" alt="الأرنب والسلحفاة" loading="lazy"></a><h3>الأرنب والسلحفاة</h3><a class="btn" href="rabbit.html">اقرأ القصة</a></article><article><a href="pigs.html"><img src="pigs-0.webp" alt="الخنازير الثلاثة" loading="lazy"></a><h3>الخنازير الثلاثة</h3><a class="btn" href="pigs.html">اقرأ القصة</a></article><article><a href="sun.html"><img src="sun-0.webp" alt="الشمس والرياح" loading="lazy"></a><h3>الشمس والرياح</h3><a class="btn" href="sun.html">اقرأ القصة</a></article><article><a href="layla.html"><img src="layla-0.webp" alt="ليلى والذئب" loading="lazy"></a><h3>ليلى والذئب</h3><a class="btn" href="layla.html">اقرأ القصة</a></article></div></section>
+<section class="post"><a class="btn" href="games.html">🎮 ألعاب المراحل</a> <a class="btn" href="kids-stories.html">📚 قصص أطفال مصورة</a> <a class="btn" href="stories.html">🌙 قصص وفيديو</a> <a class="btn" href="adhkar.html">📿 الأذكار</a></section>
 <section id="articles"><h2 data-t="articles"></h2><div class="grid" id="article"></div></section>
 <section id="s-quote"><h2 data-t="quotes"></h2><div class="grid" id="quote"></div></section>
 <section id="s-review" hidden><h2 data-t="reviews"></h2><div class="grid" id="review"></div></section>
@@ -23,6 +24,7 @@
 const T={ar:{brand:'راهب الكلمات',books:'كتبي',articles:'المقالات',contact:'تواصل',h1:'أكتب كي لا يضيع ما أشعر به.',about:'أنا وليد عبد الفتاح محسنه، كاتب وأديب مصري من مواليد المنصورة 1988. حاصل على دراسات عليا في المحاسبة وإدارة الأعمال، وشغوف بالأدب والشعر منذ الطفولة.',explore:'اكتشف الكتب',meet:'تحدّث مع الراهب',lead:'روايات ومقالات للكاتب وليد عبد الفتاح محسنه، راهب الكلمات.',ask:'للمزيد، راسل الكاتب',soon:'قريباً',read:'📖 اقرأ من الرواية',next:'الصفحة التالية',intro:'العودة للنبذة',price:'السعر',noPrice:'راسلنا لمعرفة السعر',pick:'اضغط على كتاب لتسحبه من الرف',openB:'افتح الكتاب',closeB:'أغلق الغلاف',back:'أعده إلى الرف',hi:'أنا راهب الكلمات 👋 كيف يمكنني أن أساعدك؟',author:'عن الكاتب',site:'عن الموقع',siteA:'هنا تجد كتب الكاتب ومقالاته وطريقة التواصل معه.',other:'للمزيد من المعلومات تواصل مع الكاتب على واتساب:',ph:'اكتب سؤالك…'},
 en:{brand:'The Word Monk',books:'Books',articles:'Articles',contact:'Contact',h1:'I write so what I feel will not be lost.',about:'I am Waleed Abdelfattah Mohsena, an Egyptian writer born in Mansoura in 1988, with postgraduate studies in accounting and business administration and a lifelong love of literature and poetry.',explore:'Explore the books',meet:'Talk to the Monk',lead:'Novels and essays by Waleed Abdelfattah Mohsena, The Word Monk.',ask:'Message the author',soon:'Coming soon',read:'📖 Read an excerpt',next:'Next page',intro:'Back to summary',price:'Price',noPrice:'Message us for the price',pick:'Tap a book to take it off the shelf',openB:'Open the book',closeB:'Close the cover',back:'Put it back',hi:'I am the Word Monk 👋 How can I help you?',author:'The author',site:'This website',siteA:'Here you find the author’s books, articles and contact details.',other:'For more information, message the author on WhatsApp:',ph:'Type your question…'}};
 Object.assign(T.ar,{games:'الألعاب',play:'استراحة القارئ',playHint:'خمس ألعاب من عالم الروايتين: البريد والنقوش والرسائل.'});Object.assign(T.en,{games:'Games',play:'The reader’s break',playHint:'Five games from the world of the novels.'});
+T.ar.kidsT='قصص أطفال مصورة';T.en.kidsT='Picture stories for children';
 const $=id=>document.getElementById(id);let L='ar',posts=[];
 const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text||'';parent.append(e);return e};
 const f=(p,k)=>p[k+'_'+L]||p[k+'_ar'];
@@ -33,9 +35,14 @@ function render(){const t=T[L];document.documentElement.lang=L;document.document
  $('chips').textContent='';for(const k of['author','books','articles','site','contact'])el('button',t[k],$('chips')).onclick=()=>ask(t[k],k);
  $('log').textContent='';say(t.hi)}
 const COL=['#6e1f1a','#1f3a4a','#4a3a12','#24402a','#3d2140','#5a2e14'];
-function shelf(box,list){const s=el('div','',el('div','',box));s.className='shelf';s.parentNode.className='case';
- const deco=n=>{for(let i=0;i<n;i++){const d=el('i','',s);d.style.cssText=`--c:${COL[(i*5+n)%6]};height:${190+(i*37+n*11)%70}px`}};
- deco(4);list.forEach((p,i)=>{const b=el('button',f(p,'title'),s);b.className='spine';b.style.setProperty('--c',COL[i%6]);b.onclick=()=>{b.classList.add('out');setTimeout(()=>show(p,b),450)}});deco(5);
+function shelf(box,list){const lib=el('div','',box);lib.className='lib';
+ const row=()=>{const r=el('div','',lib);r.className='row';return r};let k=0;
+ const spines=(r,n)=>{for(let i=0;i<n;i++,k++){const d=el('i','',r);d.style.cssText=`--c:${COL[(k*5+i)%6]};height:${96+k*37%52}px;width:${15+k*13%14}px`;if(k%11==7)d.className='lean'}};
+ const deco=(r,x)=>{el('b',x,r)};
+ let r=row();spines(r,7);deco(r,'🏺');spines(r,6);
+ for(let n=0;n<Math.max(list.length,1);n+=2){r=row();r.classList.add('main');spines(r,2);
+  list.slice(n,n+2).forEach(p=>{const c=el('button','',r);c.className='face';c.setAttribute('aria-label',f(p,'title'));if(p.image){const i=el('img','',c);i.src=p.image;i.alt=f(p,'title')}else el('span',f(p,'title'),c);c.onclick=()=>{c.classList.add('out');setTimeout(()=>show(p,c),450)}});spines(r,2)}
+ r=row();spines(r,4);deco(r,'🕯️');spines(r,5);deco(r,'🪴');spines(r,2);
  el('p',list.length?T[L].pick:T[L].soon,box)}
 function show(p,spine){const t=T[L],v=el('div','',document.body);v.id='view';const bk=el('div','',v);bk.className='book3d';
  const pg=el('div','',bk);pg.className='page';el('h3',f(p,'title'),pg);el('div',f(p,'body'),pg);el('small',t.pub,pg);
