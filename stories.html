@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قصص وحكايات</title><link rel="stylesheet" href="style.css"><style>#sc{font-size:72px;padding:36px 4px;border-radius:20px;background:linear-gradient(#14225a,#5a2d6e,#c46a4a);overflow:hidden}#sc span{display:inline-block;animation:float 2.5s ease-in-out infinite;margin:0 6px}iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}@keyframes float{50%{translate:0 -18px;rotate:6deg}}</style></head><body><div class="wrap" style="text-align:center;max-width:620px"><h2>🌙 قصص وحكايات</h2><a href="./">العودة للموقع</a><div id="s"></div><div id="menu"></div><div id="videos"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.5/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.5/firebase-firestore-compat.js"></script><script src="app.js"></script><script src="social.js"></script>
+<script>
+const B=`الأرنب والسلحفاة|🐇🐢|سخر الأرنب من بطء السلحفاة فتسابقا.|🐇💤|نام الأرنب واثقاً من الفوز.|🐢🏆|واصلت السلحفاة حتى فازت. المثابرة تغلب الغرور.
+الأسد والفأر|🦁🐭|عفا الأسد عن فأر صغير.|🦁🕸️|وقع الأسد يوماً في شبكة الصيادين.|🐭✂️|قرض الفأر الحبال. لا تستصغر أحداً.
+الغراب العطشان|🐦☀️|عطش الغراب فوجد ماءً في قاع جرة.|🪨🏺|ألقى فيها الحصى واحدة بعد أخرى.|💧😊|ارتفع الماء فشرب. للمشكلة حيلة.
+النملة والصرصور|🐜🌾|جمعت النملة طعامها صيفاً.|🦗🎻|وقضى الصرصور وقته يغني.|❄️🍞|جاء الشتاء فأطعمته، وتعلم أن يستعد.
+الثعلب والعنب|🦊🍇|رأى الثعلب عنباً عالياً.|🦊⬆️|قفز كثيراً ولم يصل.|🦊😒|قال: إنه حامض! لا تذم ما عجزت عنه.
+الراعي والذئب|👦🐑|صاح الراعي كاذباً: الذئب!|👨‍🌾🏃|جاء الناس مرتين فلم يجدوا شيئاً.|🐺😢|ولما جاء الذئب لم يصدقه أحد. الصدق نجاة.
+الإوزة والبيض الذهبي|🪿🥚|كانت إوزة تبيض كل يوم بيضة ذهبية.|👨💰|طمع صاحبها في الذهب كله.|😔🪶|فخسرها وخسر كل شيء. القناعة كنز.
+الريح والشمس|🌬️☀️|تحدت الريح الشمس: من ينزع معطف المسافر؟|🧥🌪️|عصفت الريح فتمسك بمعطفه.|😎☀️|أشرقت الشمس فخلعه. اللطف أقوى من العنف.
+الخنازير الثلاثة|🐷🐷🐷|بنى الإخوة بيوتاً من قش وخشب وطوب.|🐺💨|نفخ الذئب فسقط القش والخشب.|🧱🏠|وصمد بيت الطوب. من يتعب يأمن.
+البطة المختلفة|🦆🥚|خرج فرخ لا يشبه إخوته.|😢❄️|سخروا منه فعاش وحيداً.|🦢✨|كبر فإذا هو بجعة جميلة.
+الثعلب والغراب|🐦🧀|حمل الغراب قطعة جبن.|🦊🎵|مدح الثعلب صوته وطلب أن يغني.|🧀🦊|فتح منقاره فسقطت. احذر المديح الكاذب.
+حزمة العصي|👴🪵|أعطى الأب كل ابن عصا فكسرها.|🪢🪵|ثم ربط العصي معاً فعجزوا.|👨‍👦‍👦💪|قال: في اتحادكم قوتكم.
+الفانوس الصغير|🏮🌃|ظن الفانوس أن ضوءه قليل.|🐈🌧️|ضلت قطة طريقها ليلاً.|🏮🏠|أضاء لها حتى وصلت. لكل نور قيمة.`.split('\n').map(l=>{const[t,...a]=l.split('|');return{title:t,pages:[0,2,4].map(i=>[a[i],a[i+1]])}});
+const $=i=>document.getElementById(i),el=(g,x,p)=>{const e=document.createElement(g);e.textContent=x;p.append(e);return e};
+function open_(b,k){let n=0;const show=()=>{const s=$('s');s.textContent='';el('h3',b.title,s);const sc=el('div','',s);sc.id='sc';for(const c of new Intl.Segmenter().segment(b.pages[n][0]))el('span',c.segment,sc).style.animationDelay=sc.children.length*.4+'s';sc.animate([{opacity:0,scale:'.8'},{opacity:1,scale:'1'}],600);el('p',b.pages[n][1],s);
+ el('button','🔊 اقرأ لي',s).onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.pages[n][1]);u.lang='ar';speechSynthesis.speak(u)};el('button',n<b.pages.length-1?'التالي':'من البداية',s).onclick=()=>{n=(n+1)%b.pages.length;show()};social({id:'story'+k,title_ar:b.title},s)};show();$('s').scrollIntoView()}
+const list=()=>{$('menu').textContent='';B.forEach((b,k)=>el('button','📚 '+b.title,$('menu')).onclick=()=>open_(b,b.id||k))};list();
+load().then(P=>{P.filter(p=>p.type=='story').forEach(p=>B.push({id:p.id,title:p.title_ar,pages:p.body_ar.split(/\n\s*\n/).map(x=>['✨📖✨',x])}));list();
+ for(const v of P.filter(p=>p.type=='video')){const id=(v.body_ar.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];if(!id)continue;el('h3','🎬 '+v.title_ar,$('videos'));el('iframe','',$('videos')).src='https://www.youtube-nocookie.com/embed/'+id}}).catch(()=>{});
+</script><script src="fx.js"></script></body></html>

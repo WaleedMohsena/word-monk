@@ -1,0 +1,39 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ألعاب الراهب</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<style>#stage{max-width:420px;margin:24px auto;text-align:center}#menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}#menu button{background:var(--card);color:var(--text);padding:20px;font-size:21px}#menu b{display:block;font-size:44px}
+canvas{width:100%;background:linear-gradient(#0b0d1a,#2a1c10);border-radius:12px;touch-action:none}.tiles{display:grid;gap:5px;direction:ltr}.tiles button{aspect-ratio:1;padding:0;font-size:34px;background-color:var(--card);color:var(--text)}.sel{outline:4px solid #fff}#stage .w{margin:4px}#stage .o{display:block;width:100%;margin:8px 0}</style></head><body><div class="wrap">
+<header><b id="title"></b><span><a class="btn" href="./" id="home"></a> <button class="ghost" id="lang"></button></span></header>
+<div id="menu"></div><div id="stage"></div></div>
+<script>
+let L='ar',raf,current;const t=(a,e)=>L=='ar'?a:e,$=id=>document.getElementById(id),S=$('stage');
+const el=(g,x,p=S)=>{const e=document.createElement(g);e.textContent=x;p.append(e);return e};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let win=x=>{let n=1;try{n=+localStorage.getItem('stamps')+1;localStorage.setItem('stamps',n)}catch(e){}el('p','📯 '+t('أختامك: ','Stamps: ')+n+' — '+(n<5?t('قارئ جديد','New reader'):n<15?t('ساعي بريد','Postman'):t('راهب الكلمات','Word Monk')));const h=el('h3','✨ '+x);h.scrollIntoView({block:'nearest'});el('button',t('العب مرة أخرى','Play again')).onclick=()=>open(current)};
+function postman(){const info=el('p',''),c=el('canvas','');c.width=360;c.height=440;const x=c.getContext('2d');let px=180,score=0,lives=3,items=[],start=Date.now(),n=0;
+ c.onpointermove=c.onpointerdown=e=>{const r=c.getBoundingClientRect();px=(e.clientX-r.left)*360/r.width};
+ (function loop(){const left=30-((Date.now()-start)/1000|0);if(++n%32==0)items.push({x:25+Math.random()*310,y:-20,bad:Math.random()<.3,v:2.4+n/900});
+  x.clearRect(0,0,360,440);x.font='34px serif';x.textAlign='center';
+  items=items.filter(i=>{i.y+=i.v;x.fillText(i.bad?'⚫':'✉️',i.x,i.y);if(i.y>385&&i.y<425&&Math.abs(i.x-px)<38){i.bad?lives--:score++;return false}return i.y<470});
+  x.font='52px serif';x.fillText('📮',px,420);info.textContent=`✉️ ${score}  ❤️ ${lives}  ⏳ ${left}`;
+  if(left>0&&lives>0)raf=requestAnimationFrame(loop);else win(t('جمعت ','Letters saved: ')+score)})()}
+function memory(){const g=el('div','');g.className='tiles';g.style.gridTemplateColumns='repeat(4,1fr)';let a,busy,done=0,moves=0;
+ for(const s of mix([...'🏺📜🔥🌙🐪👁🗿📮'].flatMap(s=>[s,s]))){const b=el('button','❔',g);b.onclick=()=>{if(busy||b.textContent!='❔')return;b.textContent=s;if(!a){a=b;return}moves++;
+  if(a.textContent==s){a=null;if(++done==8)win(t('كشفت كل النقوش في ','All found in ')+moves+t(' محاولة',' moves'))}else{busy=1;const first=a;a=null;setTimeout(()=>{first.textContent=b.textContent='❔';busy=0},800)}}}}
+function puzzle(){el('p',t('اضغط قطعتين لتبديلهما حتى يعود غلاف الرواية.','Tap two pieces to swap them and restore the cover.'));const g=el('div','');g.className='tiles';g.style.gridTemplateColumns='repeat(3,1fr)';
+ let order,sel=-1,solved=false;do order=mix([0,1,2,3,4,5,6,7,8]);while(order.every((v,i)=>v==i));
+ const draw=()=>{g.textContent='';order.forEach((v,i)=>{const b=el('button','',g);b.style.cssText=`aspect-ratio:600/820;background:url(wall.jpg) ${v%3*50}% ${(v/3|0)*50}%/300%`;if(i==sel)b.className='sel';
+  b.onclick=()=>{if(solved)return;if(sel<0)sel=i;else{[order[i],order[sel]]=[order[sel],order[i]];sel=-1}draw();if(sel<0&&order.every((v,i)=>v==i)){solved=true;win(t('اكتمل الجدار!','The wall is restored!'))}}})};draw()}
+function words(){const line=mix([['ليس الموت هو النهاية بل الصمت','The end is not death but silence'],['لكل جدار حكاية ولكل نقش سر خفي','Every wall has a story and every carving a secret'],['من يسمع أصوات الموتى لا يمكنه أن يعود صامتا','Whoever hears the dead cannot stay silent again']])[0];
+ const words=t(...line).split(' ');el('p',t('رتّب كلمات الرسالة:','Put the letter back in order:'));const out=el('h3','…'),box=el('div','');let got=[];
+ for(const w of mix(words)){const b=el('button',w,box);b.className='w';b.onclick=()=>{if(w!=words[got.length]){b.animate([{translate:'-8px'},{translate:'8px'},{translate:'0'}],250);return}got.push(w);b.remove();out.textContent=got.join(' ');if(got.length==words.length)win(t('وصلت الرسالة!','Delivered!'))}}}
+function quiz(){const Q=[[t('ما الذي ابتلع الرسائل؟','What swallowed the letters?'),t('صندوق بريد قديم','An old postbox'),t('البحر','The sea'),t('بئر مهجورة','A dry well')],
+ [t('كم عاماً بقيت الرسائل صامتة؟','How many years were the letters silent?'),'40','10','100'],[t('ما العنوان الفرعي لرواية «بقايا حبر»؟','Subtitle of Ink Residue?'),t('رسائل الموتى','Letters of the Dead'),t('مدينة الضباب','City of Fog'),t('ساعي الليل','The Night Postman')],
+ [t('لكل نقش…','Every carving has…'),t('سر خفي','a hidden secret'),t('لون قديم','an old colour'),t('اسم ملك','a king’s name')],[t('أين وُلد الكاتب؟','Where was the author born?'),t('المنصورة','Mansoura'),t('الأقصر','Luxor'),t('الإسكندرية','Alexandria')]];
+ let n=0,score=0;const ask=()=>{S.textContent='';if(n==Q.length)return win(score+' / '+Q.length);const[q,...a]=Q[n];el('h3',q);for(const o of mix(a)){const b=el('button',o);b.className='o';b.onclick=()=>{S.querySelectorAll('.o').forEach(x=>x.disabled=true);const ok=o==a[0];score+=ok;b.textContent=(ok?'✅ ':'❌ ')+o;n++;setTimeout(()=>{if(current==quiz)ask()},900)}}};ask()}
+const G=[[postman,'📮','ساعي البريد','The Postman'],[memory,'🏺','ذاكرة النقوش','Carving Memory'],[puzzle,'🧩','جدار الفناء','The Broken Wall'],[words,'✉️','الرسالة المبعثرة','Scattered Letter'],[quiz,'❓','تحدي القارئ','Reader’s Challenge']];
+function open(g){cancelAnimationFrame(raf);current=g;S.textContent='';g();S.scrollIntoView({behavior:'smooth'})}
+function render(){document.documentElement.lang=L;document.documentElement.dir=t('rtl','ltr');$('title').textContent=t('العب مع الراهب','Play with the Monk');$('home').textContent=t('الموقع','Website');$('lang').textContent=t('English','عربي');cancelAnimationFrame(raf);current=null;S.textContent='';$('menu').textContent='';
+ for(const g of G){const b=el('button','',$('menu'));el('b',g[1],b);b.append(t(g[2],g[3]));b.onclick=()=>open(g[0])}}
+$('lang').onclick=()=>{L=t('en','ar');render()};
+</script><script src="more.js"></script><script src="arcade.js"></script><script>render();
+</script></body></html>

@@ -2,30 +2,34 @@
 <title>وليد عبد الفتاح محسنه | راهب الكلمات</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#120c08"><meta property="og:title" content="وليد عبد الفتاح محسنه | راهب الكلمات"><meta property="og:image" content="https://waleedmohsena.github.io/word-monk/ink.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
 <div class="wrap">
-<header><b data-t="brand"></b><nav><a href="#books" data-t="books"></a> &nbsp; <a href="#articles" data-t="articles"></a> &nbsp; <a href="#contact" data-t="contact"></a></nav><span><button id="install">📲</button> <button class="ghost" id="calm" title="وضع هادئ / Quiet" aria-pressed="false">☾</button> <button class="ghost" id="music" aria-pressed="false">♪</button> <button id="lang"></button></span></header>
+<header><b data-t="brand"></b><nav><a href="#books" data-t="books"></a> &nbsp; <a href="#articles" data-t="articles"></a> &nbsp; <a href="games.html" data-t="games"></a> &nbsp; <a href="#contact" data-t="contact"></a></nav><span><button id="install">📲</button> <button class="ghost" id="calm" title="وضع هادئ / Quiet" aria-pressed="false">☾</button> <button class="ghost" id="music" aria-pressed="false">♪</button> <button id="lang"></button></span></header>
 <section class="two"><div><h1 data-t="h1"></h1><p data-t="lead"></p><div class="acts"><a class="btn" href="#books" data-t="explore"></a><button class="ghost" id="meet" data-t="meet"></button></div></div><img class="lantern" src="monk.jpg" alt="راهب الكلمات"></section>
 <section id="s-news" hidden><h2 data-t="news"></h2><div class="grid" id="news"></div></section>
+<section class="post"><a class="btn" href="games.html">🎮 ألعاب المراحل</a> <a class="btn" href="stories.html">🌙 قصص وفيديو</a> <a class="btn" href="adhkar.html">📿 الأذكار</a></section>
 <section id="books"><h2 data-t="books"></h2><div id="book"></div></section>
 <section><div class="letter two"><span class="seal" aria-hidden="true">ر</span><img class="stamp" src="author.jpg" alt="وليد عبد الفتاح محسنه"><div><h2 data-t="author"></h2><p data-t="about"></p></div></div></section>
 <section id="articles"><h2 data-t="articles"></h2><div class="grid" id="article"></div></section>
 <section id="s-quote"><h2 data-t="quotes"></h2><div class="grid" id="quote"></div></section>
 <section id="s-review" hidden><h2 data-t="reviews"></h2><div class="grid" id="review"></div></section>
 <section class="post"><h2 data-t="box"></h2><p data-t="boxHint"></p><div class="postbox" aria-hidden="true"><b>بريد</b></div><textarea id="letter" rows="4"></textarea><button id="drop" data-t="drop"></button><p id="after" hidden><span data-t="flew"></span> <a id="wa" target="_blank" data-t="toAuthor"></a></p></section>
+<section class="post"><h2 data-t="play"></h2><p data-t="playHint"></p><a class="btn" href="games.html" data-t="games"></a></section>
+<section class="post"><h2>🔒 رسالة اليوم السرية</h2><p id="streak"></p><button id="secret">افتح الرسالة</button><p id="secretText" class="msg" hidden></p></section>
 <section id="contact"><h2 data-t="ask"></h2><a class="btn" href="https://wa.me/201100294080" dir="ltr">WhatsApp +20 110 029 4080</a></section>
 <footer>© 2026 <span data-t="brand"></span></footer></div>
 <div id="chat" hidden><img id="hero-monk" src="monk.jpg" alt=""><div id="log" aria-live="polite"></div><div class="chips" id="chips"></div><form id="f"><input id="q"></form></div>
 <button id="fab" aria-label="راهب الكلمات"><img src="monk.jpg" alt=""><span aria-hidden="true">👋</span></button>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.5/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.5/firebase-auth-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.5/firebase-firestore-compat.js"></script><script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.5/firebase-app-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.5/firebase-auth-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/firebase@10.12.5/firebase-firestore-compat.js"></script><script src="app.js"></script><script src="social.js"></script>
 <script>
 const T={ar:{brand:'راهب الكلمات',books:'كتبي',articles:'المقالات',contact:'تواصل',h1:'أكتب كي لا يضيع ما أشعر به.',about:'أنا وليد عبد الفتاح محسنه، كاتب وأديب مصري من مواليد المنصورة 1988. حاصل على دراسات عليا في المحاسبة وإدارة الأعمال، وشغوف بالأدب والشعر منذ الطفولة.',explore:'اكتشف الكتب',meet:'تحدّث مع الراهب',lead:'روايات ومقالات للكاتب وليد عبد الفتاح محسنه، راهب الكلمات.',ask:'للمزيد، راسل الكاتب',soon:'قريباً',read:'📖 اقرأ من الرواية',next:'الصفحة التالية',intro:'العودة للنبذة',price:'السعر',noPrice:'راسلنا لمعرفة السعر',pick:'اضغط على كتاب لتسحبه من الرف',openB:'افتح الكتاب',closeB:'أغلق الغلاف',back:'أعده إلى الرف',hi:'أنا راهب الكلمات 👋 كيف يمكنني أن أساعدك؟',author:'عن الكاتب',site:'عن الموقع',siteA:'هنا تجد كتب الكاتب ومقالاته وطريقة التواصل معه.',other:'للمزيد من المعلومات تواصل مع الكاتب على واتساب:',ph:'اكتب سؤالك…'},
 en:{brand:'The Word Monk',books:'Books',articles:'Articles',contact:'Contact',h1:'I write so what I feel will not be lost.',about:'I am Waleed Abdelfattah Mohsena, an Egyptian writer born in Mansoura in 1988, with postgraduate studies in accounting and business administration and a lifelong love of literature and poetry.',explore:'Explore the books',meet:'Talk to the Monk',lead:'Novels and essays by Waleed Abdelfattah Mohsena, The Word Monk.',ask:'Message the author',soon:'Coming soon',read:'📖 Read an excerpt',next:'Next page',intro:'Back to summary',price:'Price',noPrice:'Message us for the price',pick:'Tap a book to take it off the shelf',openB:'Open the book',closeB:'Close the cover',back:'Put it back',hi:'I am the Word Monk 👋 How can I help you?',author:'The author',site:'This website',siteA:'Here you find the author’s books, articles and contact details.',other:'For more information, message the author on WhatsApp:',ph:'Type your question…'}};
+Object.assign(T.ar,{games:'الألعاب',play:'استراحة القارئ',playHint:'خمس ألعاب من عالم الروايتين: البريد والنقوش والرسائل.'});Object.assign(T.en,{games:'Games',play:'The reader’s break',playHint:'Five games from the world of the novels.'});
 const $=id=>document.getElementById(id);let L='ar',posts=[];
 const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text||'';parent.append(e);return e};
 const f=(p,k)=>p[k+'_'+L]||p[k+'_ar'];
 function render(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('lang').textContent=L=='ar'?'English':'عربي';$('q').placeholder=t.ph;
  for(const type of['book','article','news','review','quote']){const box=$(type);box.textContent='';let list=posts.filter(p=>p.type==type);if(type=='quote'&&!list.length)list=QUOTES;if(type=='news'||type=='review')$('s-'+type).hidden=!list.length;if(type=='book'){shelf(box,list);continue}if(!list.length)el('p',t.soon,box);
-  for(const p of list){const a=el('article','',box);if(p.image){const i=el('img','',a);i.src=p.image;i.alt=f(p,'title')}el('h3',f(p,'title'),a);el('div',f(p,'body'),a);if(type=='quote')el('button',T[L].card,a).onclick=()=>card(p)}}
+  for(const p of list){const a=el('article','',box);if(p.image){const i=el('img','',a);i.src=p.image;i.alt=f(p,'title')}el('h3',f(p,'title'),a);el('div',f(p,'body'),a);if(type=='article')social(p,a);if(type=='quote')el('button',T[L].card,a).onclick=()=>card(p)}}
  $('chips').textContent='';for(const k of['author','books','articles','site','contact'])el('button',t[k],$('chips')).onclick=()=>ask(t[k],k);
  $('log').textContent='';say(t.hi)}
 const COL=['#6e1f1a','#1f3a4a','#4a3a12','#24402a','#3d2140','#5a2e14'];
@@ -41,6 +45,7 @@ function show(p,spine){const t=T[L],v=el('div','',document.body);v.id='view';con
  const acts=el('div','',v);acts.className='acts';
  const buy=el('a',t.order,acts);buy.className='btn';buy.target='_blank';buy.href=wa(t.orderMsg+f(p,'title'));const o=el('button',t.openB,acts),x=el('button',t.back,acts);x.className='ghost';
  const pr=el('button','🏷️ '+t.price,acts);pr.className='ghost';pr.onclick=()=>pr.textContent='🏷️ '+(p.price||t.noPrice);
+ social(p,v);
  o.onclick=()=>o.textContent=bk.classList.toggle('open')?t.closeB:t.openB;x.onclick=()=>{v.remove();spine.classList.remove('out')}}
 function say(x,me){const m=el('div',x,$('log'));m.className='msg'+(me?' me':'');m.scrollIntoView({block:'nearest'});return m}
 function ask(text,k){const t=T[L];say(text,1);
@@ -67,48 +72,21 @@ async function card(p){const c=document.createElement('canvas'),x=c.getContext('
  const a=el('a',T[L].save,v);a.className='btn';a.href=i.src;a.download='quote.jpg';el('button',T[L].close,v).onclick=()=>v.remove()}
 $('drop').onclick=()=>{const v=$('letter').value.trim();if(!v)return $('letter').focus();$('wa').href=wa(v);$('after').hidden=false;$('letter').value='';
  for(let n=0;n<14;n++){const d=el('span','🕊️',document.body);d.className='dove';d.style.cssText=`left:${20+Math.random()*60}%;animation-delay:${n*.12}s;--x:${Math.random()*300-150}px`;setTimeout(()=>d.remove(),4500)}};
-$('calm').onclick=()=>{const q=document.body.classList.toggle('quiet');$('calm').setAttribute('aria-pressed',q);if(q&&on)stop()};
+$('calm').onclick=()=>{const q=document.body.classList.toggle('quiet');$('calm').setAttribute('aria-pressed',q);if(q)window.quietMusic?.()};
 render();load().then(d=>{posts=d;render()}).catch(()=>{posts=SEED;render()});
-</script><script>
-// موسيقى مولّدة داخل المتصفح: طنين خافت ونغمات متفرقة
-let ac,out,timer,on=false;
-function tone(freq,dur,vol,type,dest){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=freq;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);dest.forEach(d=>g.connect(d));o.start(t);o.stop(t+dur)}
-let step=0;
-function play(){const echo=ac.createDelay(2),fb=ac.createGain();echo.delayTime.value=.7;fb.gain.value=.4;echo.connect(fb).connect(echo);echo.connect(out);
- const tick=()=>{if(ac.state!='running')return;if(step%4==0)for(const f of[73.4,110,146.8])tone(f,11,.07,'sine',[out]);
- const n=[293.7,311.1,370,392,440,466.2,587.3];if(Math.random()<.75)tone(n[Math.random()*n.length|0],4,.05,'triangle',[out,echo]);step++};tick();timer=setInterval(tick,2400)}
-const mb=document.getElementById('music');mb.title='الموسيقى / Music';
-const icon=()=>{const p=on&&ac.state=='running';mb.textContent=p?'❚❚':'♪';mb.setAttribute('aria-pressed',p)};
-function start(){on=true;ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination);step=0;ac.onstatechange=()=>{icon();if(ac.state=='running'&&!timer)play()};if(ac.state=='running')play();icon()}
-function stop(){on=false;clearInterval(timer);timer=0;ac.close();mb.textContent='♪';mb.setAttribute('aria-pressed',false)}
-mb.onclick=()=>{if(!on)start();else if(ac.state!='running')ac.resume();else stop()};
-for(const ev of['click','touchend','keydown'])addEventListener(ev,e=>{if(on&&ac.state!='running'&&!mb.contains(e.target))ac.resume()},true);
-start();
-// حروف ذهبية متطايرة
-const cv=document.createElement('canvas'),cx=cv.getContext('2d');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20';document.body.append(cv);
-const size=()=>{cv.width=innerWidth;cv.height=innerHeight};addEventListener('resize',size);size();
-const AB='ابجدهوزحطيكلمنسعفصقرشتثخذضظغ',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const mk=(x,y,burst)=>{const an=Math.random()*6.28,sp=burst?2+Math.random()*7:0;return{x,y,burst,c:AB[Math.random()*AB.length|0],vx:burst?Math.cos(an)*sp:Math.random()*.4-.2,vy:burst?Math.sin(an)*sp-2:-.2-Math.random()*.5,s:burst?10+Math.random()*16:12+Math.random()*14,r:an,life:1,spark:burst&&Math.random()<.5}};
-let ps=calm?[]:Array.from({length:innerWidth<700?28:55},()=>mk(Math.random()*innerWidth,Math.random()*innerHeight));
-addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,select'))for(let i=0;i<(calm?15:70);i++)ps.push(mk(e.clientX,e.clientY,true))});
-// بلورات ضوئية تتبع المؤشر والإصبع
-let last=0;const trail=(x,y)=>{const now=Date.now();if(calm||now-last<28||ps.length>260)return;last=now;for(let i=0;i<3;i++)ps.push({x,y,burst:true,cr:['#fff8dc','#ffd36b','#bfe9ff'][i],s:3+Math.random()*4,vx:Math.random()*4-2,vy:Math.random()*3-2.5,r:Math.random()*6,life:.8})};
-addEventListener('pointermove',e=>{if(e.pointerType!='touch')trail(e.clientX,e.clientY)});
-for(const ev of['touchstart','touchmove'])addEventListener(ev,e=>trail(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
-// رنّة عند الضغط على الأزرار
-let fx;addEventListener('click',e=>{if(!e.target.closest('a,button')||document.body.classList.contains('quiet')||document.getElementById('view'))return;fx=fx||new(window.AudioContext||window.webkitAudioContext)();fx.resume();
- [1318,1976].forEach((hz,i)=>{const o=fx.createOscillator(),g=fx.createGain(),t=fx.currentTime+i*.06;o.frequency.value=hz;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(fx.destination);o.start(t);o.stop(t+.35)})},true);
-(function draw(){cx.clearRect(0,0,cv.width,cv.height);ps=ps.filter(p=>p.life>0);
- for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=p.burst?.12:.006;if(p.burst){p.vy+=.14;p.vx*=.97;p.life-=.014}else if(p.y<-20){p.y=cv.height+20;p.x=Math.random()*cv.width}
-  cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=p.burst?Math.max(p.life,0):.45;cx.fillStyle=Math.random()<.08?'#fff6cf':'#f3b84b';cx.shadowColor='#f0a83c';cx.shadowBlur=8;
-  if(p.cr){const k=p.s;cx.fillStyle=p.cr;cx.shadowColor=p.cr;cx.shadowBlur=14;cx.beginPath();cx.moveTo(0,-k);cx.lineTo(k*.55,0);cx.lineTo(0,k);cx.lineTo(-k*.55,0);cx.fill()}else if(p.spark)cx.fillRect(-3,-3,6,6*Math.abs(Math.cos(p.r*2)));else{cx.font=p.s+'px Amiri,serif';cx.fillText(p.c,0,0)}cx.restore()}
- requestAnimationFrame(draw)})();
-</script><script>
+</script><script src="fx.js"></script><script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 let ask_i=null;const ib=document.getElementById('install');ib.title='تثبيت التطبيق / Install app';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask_i=e});
 if(matchMedia('(display-mode: standalone)').matches)ib.hidden=true;
 addEventListener('appinstalled',()=>ib.hidden=true);
 ib.onclick=()=>{if(ask_i){ask_i.prompt();ask_i=null}else alert('للتثبيت: افتح قائمة المتصفح ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».\nفي الآيفون: من Safari اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».')};
+</script><script>
+// رسالة يومية تُفتح من التطبيق المثبّت فقط
+const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);let st=JSON.parse(localStorage.getItem('streak')||'{}');
+if(st.day!=day){st={day,n:st.day==day-1?st.n+1:1};localStorage.setItem('streak',JSON.stringify(st))}
+document.getElementById('streak').textContent='🔥 أيام زيارتك المتتالية: '+st.n;
+document.getElementById('secret').onclick=()=>{const out=document.getElementById('secretText');out.hidden=false;
+ if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){out.textContent='هذه الرسالة تُفتح من التطبيق فقط. ثبّته ثم افتحه من أيقونته 📲';document.getElementById('install').click();return}
+ const s=posts.filter(p=>p.type=='secret');out.textContent=s.length?s[day%s.length].title_ar+'\n\n'+s[day%s.length].body_ar:'أول رسالة سرية قريباً.'};
 </script></body></html>

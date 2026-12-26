@@ -43,3 +43,5 @@ body.quiet canvas,body:has(#view) canvas{display:none}
 .postbox{width:120px;height:170px;margin:auto;border-radius:60px 60px 6px 6px;background:linear-gradient(90deg,#4d0f0c,#b0352a 40%,#5c1410);box-shadow:0 20px 30px #000a;display:grid;place-content:center;color:var(--gold)}.postbox:before{content:'';width:70px;height:9px;background:#140503;border-radius:5px}
 .dove{position:fixed;bottom:20%;font-size:32px;z-index:30;opacity:0;pointer-events:none;animation:fly 3s ease-out}
 @keyframes fly{15%{opacity:1}to{translate:var(--x) -80vh;opacity:0}}
+.social{width:min(420px,92vw);margin:8px auto;text-align:center;white-space:normal}.social>button{margin:3px;padding:0 12px}
+#view{overflow:auto;justify-content:safe center;padding:16px 0}#view>*{flex-shrink:0}

@@ -1,0 +1,20 @@
+function thief(){const N=mix(['سليم','نادية','مراد','ليلى','يوسف','هند']).slice(0,4);let s,ans;
+ do{s=N.map(()=>({who:Math.random()*4|0,is:Math.random()<.5}));ans=[0,1,2,3].filter(c=>s.filter(x=>(x.who==c)==x.is).length==1)}while(ans.length!=1||s.some((x,i)=>x.who==i&&x.is));
+ el('p',t('سُرق ختم البريد! اللص واحد، وواحد فقط من الأربعة يقول الصدق.','The postal seal was stolen. One thief, and only one of the four tells the truth.'));
+ s.forEach((x,i)=>el('p','🗣️ '+N[i]+': «'+(x.who==i?'أنا بريء':N[x.who]+(x.is?' هو السارق':' ليس السارق'))+'»'));el('h3',t('من اللص؟','Who did it?'));
+ N.forEach((n,i)=>{const b=el('button',n);b.className='w';b.onclick=()=>i==ans[0]?win(t('قبضت على اللص!','Caught!')):b.disabled=true})}
+function city(){el('p',t('أضئ المدينة كلها: كل لمسة تقلب النافذة وجيرانها.','Light the whole city: each tap flips a window and its neighbours.'));const g=el('div','');g.className='tiles';g.style.gridTemplateColumns='repeat(4,1fr)';let on=Array(16).fill(true),done=false;
+ const flip=i=>[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const x=i%4+dx,y=(i/4|0)+dy;if(x>=0&&x<4&&y>=0&&y<4)on[y*4+x]=!on[y*4+x]});
+ do mix([...Array(16).keys()]).slice(0,5).forEach(flip);while(on.every(v=>v));
+ const draw=()=>{g.textContent='';on.forEach((v,i)=>{const b=el('button',v?'🏮':'🌑',g);b.onclick=()=>{if(done)return;flip(i);draw();if(on.every(v=>v)){done=true;win(t('أضاءت المدينة!','The city shines!'))}}})};draw()}
+function lock(){const S4=['🏺','🐪','🌙','🔥','👁','📜'],code=mix(S4).slice(0,4);let g=[],tries=0;el('p',t('قفل المعبد: خمّن 4 رموز مختلفة. 🟢 في مكانه، 🟡 في مكان آخر.','Temple lock: guess 4 different symbols. 🟢 right place, 🟡 wrong place.'));const cur=el('h3','_ _ _ _'),pad=el('div',''),log=el('div','');
+ for(const s of S4){const b=el('button',s,pad);b.className='w';b.onclick=()=>{if(g.includes(s)||tries>=8)return;g.push(s);cur.textContent=g.join(' ');if(g.length<4)return;tries++;const ok=g.filter((x,i)=>x==code[i]).length,near=g.filter(x=>code.includes(x)).length-ok;el('p',g.join(' ')+'  '+'🟢'.repeat(ok)+'🟡'.repeat(near),log);g=[];cur.textContent='_ _ _ _';if(ok==4)win(t('انفتح القفل!','Unlocked!'));else if(tries==8)win(t('الشفرة كانت ','The code was ')+code.join(''))}}}
+function lanterns(){el('p',t('احفظ ترتيب الفوانيس ثم أعده.','Watch the lanterns, then repeat.'));const g=el('div','');g.className='tiles';g.style.gridTemplateColumns='1fr 1fr';const info=el('h3',''),seq=[];let i=0,busy=true;
+ const b=['🔴','🟢','🔵','🟡'].map((c,n)=>{const b=el('button',c,g);b.onclick=()=>{if(busy)return;flash(n);if(n!=seq[i]){busy=true;return win(t('وصلت إلى ','You reached ')+(seq.length-1))}if(++i==seq.length){busy=true;setTimeout(next,700)}};return b});
+ const flash=n=>b[n].animate([{filter:'brightness(3)',scale:'1.1'},{}],400);
+ function next(){if(!g.isConnected)return;seq.push(Math.random()*4|0);i=0;info.textContent=seq.length;seq.forEach((n,k)=>setTimeout(()=>flash(n),k*600));setTimeout(()=>busy=false,seq.length*600)}setTimeout(next,600)}
+function maze(){el('p',t('أوصل ساعي البريد 🚴 إلى الصندوق 📮.','Guide the postman 🚴 to the postbox 📮.'));const W=9,m=[...Array(81)].map(()=>1);
+ (function dig(x,y){m[y*W+x]=0;for(const[a,b]of mix([[2,0],[-2,0],[0,2],[0,-2]])){const X=x+a,Y=y+b;if(X>=0&&X<W&&Y>=0&&Y<W&&m[Y*W+X]){m[(y+b/2)*W+x+a/2]=0;dig(X,Y)}}})(0,0);
+ let p=0,done=false;const g=el('pre','');g.style.cssText='direction:ltr;font-size:24px;line-height:1.25';const draw=()=>g.textContent=m.map((v,i)=>(i==p?'🚴':i==80?'📮':v?'🧱':'⬛')+(i%W==8?'\n':'')).join('');draw();
+ const pad=el('div','');pad.dir='ltr';for(const[c,dx,dy]of[['⬅️',-1,0],['⬆️',0,-1],['⬇️',0,1],['➡️',1,0]]){const b=el('button',c,pad);b.className='w';b.onclick=()=>{const x=p%W+dx,y=(p/W|0)+dy;if(done||x<0||x>8||y<0||y>8||m[y*W+x])return;p=y*W+x;draw();if(p==80){done=true;win(t('وصل البريد!','Delivered!'))}}}}
+G.unshift([thief,'🕵️','فتّش عن اللص','Find the Thief'],[city,'🏮','أضئ المدينة','Light the City'],[lock,'🔐','قفل المعبد','Temple Lock'],[lanterns,'✨','همس الفوانيس','Lantern Whisper'],[maze,'🧭','متاهة البريد','Postal Maze']);
