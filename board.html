@@ -1,0 +1,65 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>شطرنج وطاولة ودومينو</title><link rel="stylesheet" href="style.css">
+<style>.wrap{max-width:520px;text-align:center}button{margin:3px}.ch{display:grid;grid-template-columns:repeat(8,1fr);direction:ltr;border:8px solid #5a3416}.ch button{margin:0;padding:0;aspect-ratio:1;border:0;border-radius:0;font-size:min(9vw,44px);line-height:1;background:#e9d3ab;color:#000}.ch .d{background:#a8743f}.ch .s{background:#f7e36b}.ch .t{box-shadow:inset 0 0 0 4px #1f9a50}
+.tw{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));direction:ltr;background:#5a3416;padding:4px;gap:2px}.tw button{margin:0;padding:2px 0;height:150px;border:0;border-radius:4px;background:#e9d3ab;display:flex;flex-direction:column;align-items:center;font-size:12px;color:#000}.tw button:nth-child(odd){background:#c9a36b}.tw.b button{flex-direction:column-reverse}.tw .s{outline:3px solid #f7e36b}.tw .t{outline:3px solid #1f9a50}i.k{width:80%;aspect-ratio:1;border-radius:50%;border:2px solid #777}
+.dm{display:inline-flex;direction:ltr;background:#fdf6e3;color:#111;border-radius:6px;padding:4px 8px;margin:2px;font-size:34px;line-height:1;border:0}.felt{background:#0d5c3a;border-radius:14px;padding:10px;min-height:90px;direction:ltr}</style></head><body><div class="wrap"><h2>ألعاب القهوة</h2><div id="menu"></div><div id="s"></div></div>
+<script>
+const S=document.getElementById('s'),el=(g,x,p=S)=>{const e=document.createElement(g);e.textContent=x;p.append(e);return e},btn=(x,f,p=S,c='')=>{const b=el('button',x,p);b.className=c;b.onclick=f;return b},R=n=>Math.random()*n|0;
+let game=0,vs=true;
+function chess(){const me=game,P={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'},V={P:1,N:3,B:3,R:5,Q:9,K:100};
+ let st={b:('rnbqkbnr'+'p'.repeat(8)+'.'.repeat(32)+'P'.repeat(8)+'RNBQKBNR').split(''),w:true,c:'KQkq',ep:-1},sel=-1,done=false;
+ const mine=(p,w)=>p!='.'&&(p==p.toUpperCase())==w;
+ const attacked=(b,i,by)=>{const r=i>>3,c=i&7,at=(y,x)=>y>=0&&y<8&&x>=0&&x<8?b[y*8+x]:null,is=(p,t)=>p&&mine(p,by)&&t.includes(p.toUpperCase());
+  for(const x of[-1,1])if(is(at(r+(by?1:-1),c+x),'P'))return true;
+  for(const[y,x]of[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]])if(is(at(r+y,c+x),'N'))return true;
+  for(const[y,x]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){if(is(at(r+y,c+x),'K'))return true;for(let k=1;;k++){const p=at(r+y*k,c+x*k);if(p===null)break;if(p!='.'){if(is(p,y&&x?'QB':'QR'))return true;break}}}return false};
+ const make=(s,f,t)=>{const b=[...s.b],p=b[f],T=p.toUpperCase();let ep=-1,c=s.c;b[t]=p;b[f]='.';if(T=='P'){if(t==s.ep)b[t+(s.w?8:-8)]='.';if(Math.abs(t-f)==16)ep=(t+f)/2;if(t<8||t>55)b[t]=s.w?'Q':'q'}
+  if(T=='K'){c=c.replace(s.w?/[KQ]/g:/[kq]/g,'');if(t-f==2){b[f+1]=b[f+3];b[f+3]='.'}if(f-t==2){b[f-1]=b[f-4];b[f-4]='.'}}for(const[i,k]of[[63,'K'],[56,'Q'],[7,'k'],[0,'q']])if(f==i||t==i)c=c.replace(k,'');return{b,w:!s.w,c,ep}};
+ const moves=s=>{const out=[],b=s.b,w=s.w;b.forEach((p,i)=>{if(!mine(p,w))return;const T=p.toUpperCase(),r=i>>3,c=i&7,add=(y,x)=>{if(y<0||y>7||x<0||x>7)return false;const j=y*8+x;if(mine(b[j],w))return false;out.push([i,j]);return b[j]=='.'};
+   if(T=='P'){const d=w?-1:1,y=r+d;if(b[y*8+c]=='.'){out.push([i,y*8+c]);if(r==(w?6:1)&&b[(r+2*d)*8+c]=='.')out.push([i,(r+2*d)*8+c])}for(const x of[c-1,c+1])if(x>=0&&x<8&&(mine(b[y*8+x],!w)||y*8+x==s.ep))out.push([i,y*8+x])}
+   else if(T=='N')for(const[y,x]of[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]])add(r+y,c+x);
+   else{const D=[];if(T!='B')D.push([1,0],[-1,0],[0,1],[0,-1]);if(T!='R')D.push([1,1],[1,-1],[-1,1],[-1,-1]);for(const[y,x]of D)for(let k=1;add(r+y*k,c+x*k)&&T!='K';k++);
+    if(T=='K'&&i==(w?60:4)&&!attacked(b,i,!w)){const R_=w?'R':'r';if(s.c.includes(w?'K':'k')&&b[i+3]==R_&&b[i+1]=='.'&&b[i+2]=='.'&&!attacked(b,i+1,!w))out.push([i,i+2]);if(s.c.includes(w?'Q':'q')&&b[i-4]==R_&&b[i-1]=='.'&&b[i-2]=='.'&&b[i-3]=='.'&&!attacked(b,i-1,!w))out.push([i,i-2])}}});
+  return out.filter(([f,t])=>{const n=make(s,f,t),k=n.b.indexOf(w?'K':'k');return!attacked(n.b,k,!w)})};
+ const score=s=>s.b.reduce((a,p,i)=>{if(p=='.')return a;const v=V[p.toUpperCase()]*10+(3.5-Math.abs((i&7)-3.5)+3.5-Math.abs((i>>3)-3.5))*.2;return a+(mine(p,s.w)?v:-v)},0);
+ const search=(s,d,a,b)=>{if(!d)return score(s);const m=moves(s);if(!m.length)return attacked(s.b,s.b.indexOf(s.w?'K':'k'),!s.w)?-9999-d:0;for(const[f,t]of m){const v=-search(make(s,f,t),d-1,-b,-a);if(v>a)a=v;if(a>=b)break}return a};
+ const info=el('h3',''),g=el('div','');g.className='ch';
+ function draw(){const legal=moves(st),check=attacked(st.b,st.b.indexOf(st.w?'K':'k'),!st.w);done=!legal.length;info.textContent=done?(check?'كش مات! فاز '+(st.w?'الأسود':'الأبيض'):'تعادل'):'دور '+(st.w?'الأبيض':'الأسود')+(check?' · كش!':'');g.textContent='';
+  st.b.forEach((p,i)=>{const b=btn(p=='.'?'':P[p.toUpperCase()]+'\uFE0E',()=>{if(done||(vs&&!st.w))return;if(mine(st.b[i],st.w)){sel=i;return draw()}if(legal.some(([f,t])=>f==sel&&t==i))go(sel,i)},g,(((i>>3)+i)%2?'d':'')+(i==sel?' s':'')+(legal.some(([f,t])=>f==sel&&t==i)?' t':''));if(p!='.'){const w=mine(p,true);b.style.color=w?'#fff':'#111';b.style.textShadow=w?'0 0 2px #000,0 0 2px #000':'0 0 2px #fff'}})}
+ function go(f,t){st=make(st,f,t);sel=-1;draw();if(vs&&!st.w&&!done)setTimeout(()=>{if(me!=game)return;let best=-1e9,pick;for(const m of moves(st)){const v=-search(make(st,...m),2,-1e9,1e9)+Math.random();if(v>best){best=v;pick=m}}go(...pick)},250)}draw()}
+function tawla(){const me=game;let st={b:[[],[]],bar:[0,0],off:[0,0]},turn=0,dice=[],sel=null,won=false;for(const p of[0,1]){st.b[p]=Array(24).fill(0);for(const[i,n]of[[0,2],[11,5],[16,3],[18,5]])st.b[p][i]=n}
+ const moves=(s,p,d)=>{const o=1-p,B=s.b[p],out=[];const from=s.bar[p]?[-1]:B.map((n,i)=>n?i:null).filter(i=>i!==null);for(const f of from){const t=f+d;if(t<24){if(s.b[o][23-t]<2)out.push([f,t,d])}else if(!s.bar[p]&&B.slice(0,18).every(n=>!n)&&(t==24||B.slice(18,f).every(n=>!n)))out.push([f,24,d])}return out};
+ const apply=(s,p,[f,t])=>{const n={b:s.b.map(a=>[...a]),bar:[...s.bar],off:[...s.off]},o=1-p;f<0?n.bar[p]--:n.b[p][f]--;if(t>23)n.off[p]++;else{n.b[p][t]++;if(n.b[o][23-t]==1){n.b[o][23-t]=0;n.bar[o]++}}return n};
+ const without=(a,d)=>{const c=[...a];c.splice(c.indexOf(d),1);return c};
+ const depth=(s,p,ds)=>{let m=0;for(const d of new Set(ds))for(const mv of moves(s,p,d)){m=Math.max(m,1+depth(apply(s,p,mv),p,without(ds,d)));if(m==ds.length)return m}return m};
+ const legal=()=>{const max=depth(st,turn,dice);let l=[...new Set(dice)].flatMap(d=>moves(st,turn,d)).filter(mv=>1+depth(apply(st,turn,mv),turn,without(dice,mv[2]))==max);if(max==1&&l.some(m=>m[2]==Math.max(...dice)))l=l.filter(m=>m[2]==Math.max(...dice));return l};
+ const value=(s,p)=>s.off[p]*30+s.bar[1-p]*25+s.b[p].reduce((a,n,i)=>a+n*i-(n==1?14:0)+(n>1?6:0),0)-s.bar[p]*30;
+ const info=el('h3',''),top=el('div',''),bot=el('div',''),ctl=el('div','');top.className='tw';bot.className='tw b';
+ const name=p=>p?'الأسود':'الأبيض';
+ function roll(){const a=1+R(6),b=1+R(6);dice=a==b?[a,a,a,a]:[a,b];draw();if(!legal().length){info.textContent+=' · لا توجد حركة';setTimeout(pass,1200)}else if(vs&&turn==1)setTimeout(ai,600)}
+ function pass(){if(me!=game||won)return;dice=[];sel=null;turn=1-turn;draw();if(vs&&turn==1)setTimeout(roll,600)}
+ function ai(){if(me!=game)return;const l=legal();let best=-1e9,pick;for(const m of l){const v=value(apply(st,1,m),1)+Math.random();if(v>best){best=v;pick=m}}move(pick)}
+ function move(m){st=apply(st,turn,m);dice=without(dice,m[2]);sel=null;draw();if(st.off[turn]==15){won=true;info.textContent='🏆 فاز '+name(turn);return}if(!dice.length||!legal().length)setTimeout(pass,800);else if(vs&&turn==1)setTimeout(ai,600)}
+ function draw(){const l=dice.length?legal():[];info.textContent=`دور ${name(turn)} ${dice.map(d=>'⚀⚁⚂⚃⚄⚅'[d-1]).join(' ')}`;const human=!(vs&&turn==1);
+  const point=(x,box)=>{const own=turn?23-x:x,w=st.b[0][x],k=st.b[1][23-x],tg=sel!==null&&l.some(m=>m[0]==sel&&m[1]==own),b=btn('',()=>{if(!human)return;if(tg)return move(l.find(m=>m[0]==sel&&m[1]==own));if(l.some(m=>m[0]==own)){sel=own;draw()}},box,(sel===own?'s':'')+(tg?' t':''));const n=w||k;for(let i=0;i<Math.min(n,5);i++){const c=el('i','',b);c.className='k';c.style.background=w?'#fff':'#222'}if(n>5)el('span',n,b)};
+  top.textContent=bot.textContent=ctl.textContent='';for(let x=12;x<24;x++)point(x,top);for(let x=11;x>=0;x--)point(x,bot);
+  el('p',`المأسور: ⚪${st.bar[0]} ⚫${st.bar[1]} · الخارج: ⚪${st.off[0]} ⚫${st.off[1]}`,ctl);
+  if(human&&!won){if(!dice.length)btn('🎲 ارمِ الزهر',roll,ctl);if(l.some(m=>m[0]==-1))btn('أدخل المأسور',()=>{sel=-1;draw()},ctl);const off=l.find(m=>m[0]==sel&&m[1]==24);if(off)btn('⬆️ أخرج القطعة',()=>move(off),ctl)}}
+ draw()}
+function domino(){const me=game;const all=[];for(let a=0;a<7;a++)for(let b=a;b<7;b++)all.push([a,b]);all.sort(()=>Math.random()-.5);
+ const H=[all.splice(0,7),all.splice(0,7)];let line=[],turn=0,passes=0,over='',hide=false;
+ const face=v=>v?String.fromCodePoint(0x2680+v-1):'▢';
+ const fits=t=>!line.length||[line[0][0],line.at(-1)[1]].some(e=>t.includes(e));
+ const end=()=>{const pts=H.map(h=>h.flat().reduce((a,b)=>a+b,0));over=!H[0].length?0:!H[1].length?1:passes>1?(pts[0]==pts[1]?'x':pts[0]<pts[1]?0:1):''};
+ function next(){end();turn=1-turn;hide=!vs&&over==='';draw();if(vs&&turn==1&&over==='')setTimeout(ai,700)}
+ function play(t,left){H[turn].splice(H[turn].indexOf(t),1);passes=0;if(!line.length)line=[t];else{const e=left?line[0][0]:line.at(-1)[1],o=t[0]==e?t[1]:t[0];left?line.unshift([o,e]):line.push([e,o])}next()}
+ function ai(){if(me!=game)return;const opts=H[1].filter(fits).sort((a,b)=>b[0]+b[1]-a[0]-a[1]);if(opts.length){const t=opts[0],l=line.length&&t.includes(line[0][0]);play(t,l)}else if(all.length){H[1].push(all.pop());draw();setTimeout(ai,400)}else{passes++;next()}}
+ function draw(){S.textContent='';if(hide){el('h3','مرر الموبايل للاعب '+(turn+1));btn('أنا جاهز',()=>{hide=false;draw()});return}
+  el('h3',over!==''?(over==='x'?'تعادل':'🏆 فاز '+(vs?(over?'الكمبيوتر':'أنت'):'اللاعب '+(over+1))):vs?(turn?'دور الكمبيوتر':'دورك'):'دور اللاعب '+(turn+1));
+  el('p',`قطع الخصم: ${H[vs?1:1-turn].length} · في السحب: ${all.length}`);const f=el('div','');f.className='felt';line.forEach(([a,b])=>{const s=el('span',face(a)+face(b),f);s.className='dm'});
+  const hand=el('div',''),who=vs?0:turn,mine=over===''&&!(vs&&turn==1);
+  H[who].forEach(t=>btn(face(t[0])+face(t[1]),()=>{if(!mine||!fits(t))return;const L=line.length&&t.includes(line[0][0]),Rt=line.length&&t.includes(line.at(-1)[1]);if(L&&Rt){hand.textContent='';btn('⬅️ على اليسار',()=>play(t,true),hand);btn('على اليمين ➡️',()=>play(t,false),hand)}else play(t,L)},hand,'dm').style.opacity=fits(t)?1:.4);
+  if(mine&&!H[who].some(fits))btn(all.length?'اسحب':'باس',()=>{if(all.length){H[who].push(all.pop());draw()}else{passes++;next()}})}
+ draw()}
+const G=[['♟️ شطرنج',chess],['🎲 طاولة',tawla],['🁫 دومينو',domino]],M=document.getElementById('menu');
+for(const[n,f]of G)btn(n,()=>{M.textContent='';btn('✕ خروج',()=>location.reload(),M);const start=v=>{vs=v;game++;S.textContent='';f()};el('h3',n);btn('🤖 ضد الكمبيوتر',()=>start(true));btn('👥 شخصان',()=>start(false))},M);
+</script><script src="egypt.js"></script><script src="fx.js"></script><script src="tabs.js"></script></body></html>

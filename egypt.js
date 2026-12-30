@@ -12,7 +12,7 @@ function decorate(k){document.getElementById('eg')?.remove();if(!k)return;const 
  if(k=='fitr')for(let i=0;i<9;i++)d.innerHTML+=`<span class="up" style="left:${i*11+2}%;animation-delay:${i*.9}s;background:${C[i%4]}"></span>`;
  if(k=='fitr')for(let i=0;i<5;i++)d.innerHTML+=`<span class="kahk" style="left:${i*20+6}%;animation-delay:${i*1.7}s"></span>`;
  if(k=='adha')for(let i=0;i<3;i++)d.innerHTML+=`<span class="sheep" style="animation-delay:${i*3}s">🐑</span>`;
- document.body.append(d)}
+ const song={ramadan:'أغنية أهو جه يا ولاد',fitr:'أغنية أهلا بالعيد صفاء أبو السعود',adha:'أغاني عيد الأضحى المصرية'}[k],a=document.createElement('a');a.className='song';a.textContent='🎵 أغنية المناسبة';a.target='_blank';a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(song);d.append(a);document.body.append(d)}
 // ألحان أصلية بمقامات شرقية (بأرباع النغمة) وإيقاع المقسوم
 const SC={ramadan:[293.7,320.2,349.2,392,440,466.2,523.3,587.3],fitr:[261.6,293.7,320.2,349.2,392,440,479.8,523.3],adha:[293.7,311.1,370,392,440,466.2,523.3,587.3]};
 const MEL={ramadan:'4-4-5432|3-4-5-4-|2-3-4321|0-1-2-0-',fitr:'02434-4-|57654-2-|34543210|2-4-0-0-',adha:'0-2-3-44|543-4-2-|3-5-4321|2-1-0-0-'};
