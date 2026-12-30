@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أجواء المناسبات</title><link rel="stylesheet" href="style.css"><style>#b button{display:block;width:100%;margin:10px 0;font-size:20px}.f{position:fixed;top:-40px;pointer-events:none;animation:fall 4s linear forwards}@keyframes fall{to{translate:0 110vh;rotate:360deg}}</style></head><body><div class="wrap" style="max-width:520px;text-align:center"><h2>أجواء المناسبات</h2><p>المس أي مناسبة لتسمع موسيقاها ومؤثرها وترى أجواءها.</p><div id="b"></div><p><a href="./">العودة</a></p></div>
+<script>
+const M=[['❄️ رأس السنة',['❄','❅','❆'],[523,659,784,880,1047],.55,'sine','ice'],['🌙 رمضان',['🌙','⭐','🏮'],[294,311,370,392,440],.8,'triangle'],['🎈 العيد',['🎈','🎉','✨'],[523,587,659,784,880],.3,'triangle'],['🌸 الربيع',['🌸','🌼','🍃'],[392,440,494,587,659],.6,'sine'],['☀️ الصيف',['☀','🐚','✨'],[349,440,523,587,698],.55,'triangle'],['🍂 الخريف',['🍂','🍁'],[220,262,294,330,392],.9,'triangle'],['💧 الشتاء',['💧'],[294,349,392,440,523],.45,'sine'],['✨ باقي الأيام',['ا','ب','ح','ر'],[294,311,370,392,440],1,'triangle']];
+let ac,ids=[];
+function tone(f,d,type,v=.1,w=0){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+for(const[n,ch,notes,gap,type,ice]of M){const b=document.createElement('button');b.textContent=n;document.getElementById('b').append(b);
+ b.onclick=()=>{ac=ac||new AudioContext();ac.resume();ids.forEach(clearTimeout);ids=[];
+  if(ice)for(let i=0;i<12;i++)tone(2500+Math.random()*3000,.05,'square',.06,i*.015);else[1318,1976].forEach((f,i)=>tone(f,.3,'sine',.1,i*.07));
+  for(let i=0;i<14;i++)ids.push(setTimeout(()=>{tone(notes[Math.random()*notes.length|0],1.8,type);const s=document.createElement('span');s.className='f';s.textContent=ch[i%ch.length];s.style.cssText=`left:${Math.random()*90}%;font-size:${20+Math.random()*24}px;color:#ffd36b`;document.body.append(s);setTimeout(()=>s.remove(),4000)},400+i*gap*1000))}}
+</script><script src="egypt.js"></script><script>
+let stopE=null;const box=document.createElement('div');document.getElementById('b').before(box);
+for(const[k,n]of[['ramadan','🏮 رمضان المصري'],['fitr','🎈 عيد الفطر'],['adha','🐑 عيد الأضحى'],['','⏹️ إيقاف']]){const b=document.createElement('button');b.textContent=n;b.style.cssText='display:block;width:100%;margin:10px 0;font-size:22px';box.append(b);b.onclick=()=>{stopE&&stopE();stopE=null;EG.decorate(k);if(k)stopE=EG.music(k)}}
+[...document.querySelectorAll('#b button')].filter(b=>/رمضان|العيد/.test(b.textContent)).forEach(b=>b.remove())
+</script></body></html>

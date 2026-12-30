@@ -16,6 +16,6 @@ addEventListener('load',()=>{const ib=document.getElementById('install');if(!ib)
  const d=fb&&fb.firestore().collection('likes').doc('followers');if(d)d.get().then(s=>{n=s.data()?.n||0;set()});set();
  f.onclick=()=>{if(localStorage.getItem('follow'))return;localStorage.setItem('follow',1);n++;set();d&&d.set({n:firebase.firestore.FieldValue.increment(1)},{merge:true})};
  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone||sessionStorage.getItem('nob'))return;
- setTimeout(()=>{sessionStorage.setItem('nob',1);const t=mk('button','📲 ثبّت التطبيق',document.body);t.style.cssText='position:fixed;bottom:24px;left:16px;z-index:8;border-radius:30px;box-shadow:0 6px 20px #000a';t.onclick=()=>{t.remove();ib.click()};
+ setTimeout(()=>{sessionStorage.setItem('nob',1);const t=mk('button','📲 ثبّت التطبيق',document.body);t.style.cssText='position:fixed;bottom:185px;left:16px;z-index:8;border-radius:30px;box-shadow:0 6px 20px #000a';t.onclick=()=>{t.remove();ib.click()};
   t.animate([{opacity:0,translate:'0 30px'},{opacity:1,translate:'0 0',offset:.08},{opacity:1,offset:.92},{opacity:0,translate:'0 30px'}],8000).onfinish=()=>t.remove()},5000);
 });
